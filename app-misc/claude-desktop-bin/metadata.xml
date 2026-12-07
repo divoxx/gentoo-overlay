@@ -11,6 +11,7 @@
 		official Debian build from Anthropic's APT repository.
 	</longdescription>
 	<upstream>
+		<changelog>https://claude.com/docs/cowork/changelog</changelog>
 		<doc>https://code.claude.com/docs/en/desktop-linux</doc>
 	</upstream>
 	<use>
