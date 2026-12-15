@@ -15,15 +15,16 @@ CRATES="
 	ansi-escape-sequences@0.1.0
 	ansi-str@0.9.0
 	ansi-to-tui@8.0.1
+	ansi-to-tui@9.0.0
 	ansitok@0.3.0
-	anstream@1.0.0
+	anstream@1.0.1
 	anstyle-parse@1.0.0
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
-	anstyle@1.0.14
-	anyhow@1.0.104
+	anstyle@1.0.15
+	anyhow@1.0.105
 	approx@0.5.1
-	arboard@3.6.1
+	arboard@3.7.0
 	arrayvec@0.7.6
 	askama@0.16.1
 	askama_derive@0.16.1
@@ -32,6 +33,7 @@ CRATES="
 	assert_enum_variants@0.1.2
 	atomic@0.6.1
 	autocfg@1.5.0
+	avt@0.18.0
 	base64@0.22.1
 	bit-set@0.5.3
 	bit-set@0.8.0
@@ -41,8 +43,8 @@ CRATES="
 	bitflags@2.13.0
 	block-buffer@0.10.4
 	block-buffer@0.12.0
-	bon-macros@3.9.3
-	bon@3.9.3
+	bon-macros@3.10.3
+	bon@3.10.3
 	borrow-or-share@0.2.4
 	bstr@1.12.1
 	bumpalo@3.19.1
@@ -55,16 +57,16 @@ CRATES="
 	cc@1.4.5
 	cfg-if@1.0.4
 	cfg_aliases@0.1.1
-	cfg_aliases@0.2.1
+	cfg_aliases@0.2.2
 	char_index@0.1.4
 	chrono@0.4.45
 	ciborium-io@0.2.2
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
-	clap@4.6.3
-	clap_builder@4.6.2
-	clap_complete@4.6.9
-	clap_derive@4.6.3
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_complete@4.6.12
+	clap_derive@4.6.9
 	clap_lex@1.0.0
 	clipboard-win@5.4.1
 	color-print-proc-macro@0.3.7
@@ -97,10 +99,13 @@ CRATES="
 	csscolorparser@0.6.2
 	darling@0.20.11
 	darling@0.23.0
+	darling@0.24.1
 	darling_core@0.20.11
 	darling_core@0.23.0
+	darling_core@0.24.1
 	darling_macro@0.20.11
 	darling_macro@0.23.0
+	darling_macro@0.24.1
 	dashmap@6.2.1
 	data-encoding@2.11.1
 	deltae@0.3.2
@@ -131,9 +136,9 @@ CRATES="
 	euclid@0.22.14
 	eyre@0.6.12
 	fancy-regex@0.11.0
-	fancy-regex@0.19.0
+	fancy-regex@0.20.2
 	fast-srgb8@1.0.0
-	fastrand@2.3.0
+	fastrand@2.5.0
 	filedescriptor@0.8.3
 	find-msvc-tools@0.1.12
 	finl_unicode@1.4.0
@@ -143,7 +148,6 @@ CRATES="
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
-	fraction@0.17.0
 	frizbee@0.13.0
 	fs2@0.4.3
 	futures-channel@0.3.32
@@ -161,8 +165,14 @@ CRATES="
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
+	gix-error@0.5.3
+	gix-path@0.14.2
+	gix-trace@0.3.2
+	gix-url@0.41.0
+	gix-utils@0.5.3
+	gix-validate@0.13.2
 	glob@0.3.3
-	globset@0.4.18
+	globset@0.4.22
 	half@2.7.1
 	hashbrown@0.14.5
 	hashbrown@0.15.5
@@ -177,24 +187,24 @@ CRATES="
 	iana-time-zone@0.1.64
 	ident_case@1.0.1
 	if_chain@1.0.3
-	ignore@0.4.33
+	ignore@0.4.35
 	indenter@0.3.4
 	indexmap@2.14.2
 	indoc@2.0.7
 	insta-cmd@0.7.0
-	insta@1.48.0
+	insta@1.49.0
 	instability@0.3.12
 	is-docker@0.2.0
 	is-wsl@0.4.0
-	is_executable@1.0.5
+	is_executable@1.0.6
 	is_terminal_polyfill@1.70.2
 	itertools@0.13.0
 	itertools@0.14.0
-	itoa@1.0.17
+	itoa@1.0.19
 	js-sys@0.3.85
-	jsonschema-regex@0.56.0
-	jsonschema-value@0.56.0
-	jsonschema@0.56.0
+	jsonschema-regex@0.64.1
+	jsonschema-value@0.64.1
+	jsonschema@0.64.1
 	kanal@0.1.1
 	kasuari@0.4.12
 	lab@0.11.0
@@ -209,38 +219,34 @@ CRATES="
 	linux-raw-sys@0.12.1
 	litrs@1.0.0
 	lock_api@0.4.14
-	log@0.4.34
-	lru@0.18.0
+	log@0.4.35
+	lru@0.18.5
 	mac_address@1.1.8
 	matchers@0.2.0
 	memchr@2.8.2
 	memmem@0.1.1
-	memo-map@0.3.3
 	memoffset@0.9.1
 	micromap@0.3.0
 	mimalloc@0.1.48
-	minijinja@2.24.0
+	minijinja@3.1.0
 	minimad@0.16.0
 	minimal-lexical@0.2.1
 	mio@1.2.1
 	nix@0.28.0
 	nix@0.29.0
-	nix@0.31.3
+	nix@0.31.4
+	nix@0.32.0
 	nohash-hasher@0.2.0
 	nom@7.1.3
 	nom@8.0.0
-	normalize-path@0.2.1
+	normalize-path@0.2.3
 	nu-ansi-term@0.50.3
 	num-bigint@0.4.8
 	num-cmp@0.1.0
-	num-complex@0.4.6
 	num-conv@0.2.2
 	num-derive@0.4.2
 	num-integer@0.1.46
-	num-iter@0.1.46
-	num-rational@0.4.2
 	num-traits@0.2.19
-	num@0.4.3
 	num_threads@0.1.7
 	objc2-app-kit@0.3.2
 	objc2-core-foundation@0.3.2
@@ -252,7 +258,7 @@ CRATES="
 	once_cell@1.21.4
 	once_cell_polyfill@1.70.2
 	oorandom@11.1.5
-	open@5.4.4
+	open@5.4.5
 	option-ext@0.2.0
 	ordered-float@4.6.0
 	os_pipe@1.2.3
@@ -286,12 +292,12 @@ CRATES="
 	portable-atomic@1.13.0
 	portable-pty@0.9.0
 	powerfmt@0.2.0
-	prettyplease@0.2.37
+	prettyplease@0.3.0
 	proc-macro-crate@3.4.0
-	proc-macro2@1.0.106
-	pulldown-cmark@0.13.4
+	proc-macro2@1.0.107
+	pulldown-cmark@0.13.6
 	quick-xml@0.39.4
-	quote@1.0.45
+	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
 	rand@0.10.1
@@ -311,36 +317,38 @@ CRATES="
 	redox_users@0.5.2
 	ref-cast-impl@1.0.25
 	ref-cast@1.0.25
-	referencing@0.56.0
-	reflink-copy@0.1.30
-	regex-automata@0.4.18
-	regex-syntax@0.8.11
-	regex@1.13.1
+	referencing@0.64.1
+	reflink-copy@0.1.33
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
 	relative-path@1.9.3
 	renamore@0.3.2
+	rgb@0.8.53
 	roff@1.1.1
-	rstest@0.27.0
-	rstest_macros@0.27.0
+	rstest@0.29.1
+	rstest_macros@0.29.1
 	rustc-hash@2.1.1
 	rustc_version@0.4.1
-	rustix@1.1.4
+	rustix@1.1.6
 	rustversion@1.0.23
 	ryu@1.0.23
 	same-file@1.0.6
 	sanitize-filename@0.6.0
-	schemars@1.2.2
-	schemars_derive@1.2.2
+	schemars@1.2.3
+	schemars_derive@1.2.3
 	scopeguard@1.2.0
 	semver@1.0.27
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_derive_internals@0.30.0
-	serde_json@1.0.151
+	serde_ignored@0.1.14
+	serde_json@1.0.154
 	serde_spanned@1.0.4
 	serial2@0.2.33
 	sha2@0.10.9
-	sha2@0.11.0
+	sha2@0.11.3
 	sharded-slab@0.1.7
 	shared_child@1.1.2
 	shared_library@0.1.9
@@ -353,15 +361,15 @@ CRATES="
 	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
 	signal-hook@0.3.18
-	signal-hook@0.4.4
+	signal-hook@0.4.6
 	simdutf8@0.1.5
 	similar@2.7.0
-	similar@3.2.0
+	similar@3.2.1
 	siphasher@1.0.3
-	skim@5.7.0
+	skim@5.9.0
 	slab@0.4.11
 	smallvec@1.15.1
-	socket2@0.6.4
+	socket2@0.6.5
 	static_assertions@1.1.0
 	streaming-iterator@0.1.9
 	strict@0.2.0
@@ -373,10 +381,10 @@ CRATES="
 	supports-hyperlinks@3.2.0
 	syn@1.0.109
 	syn@2.0.117
-	syn@3.0.1
+	syn@3.0.10
 	synoptic@2.2.9
 	tempfile@3.27.0
-	termimad@0.35.4
+	termimad@0.35.5
 	termina@0.3.3
 	terminal_size@0.4.4
 	terminfo@0.9.0
@@ -395,7 +403,7 @@ CRATES="
 	tinyvec_macros@0.1.1
 	tokio-macros@2.7.0
 	tokio-util@0.7.18
-	tokio@1.53.1
+	tokio@1.54.1
 	toml@1.0.7+spec-1.1.0
 	toml_datetime@0.7.5+spec-1.1.0
 	toml_datetime@1.1.0+spec-1.1.0
@@ -409,11 +417,10 @@ CRATES="
 	tracing-subscriber@0.3.23
 	tracing@0.1.44
 	tree-sitter-bash@0.25.1
-	tree-sitter-highlight@0.27.0
-	tree-sitter-language@0.1.8
-	tree-sitter@0.27.0
+	tree-sitter-highlight@0.27.2
+	tree-sitter-language@0.1.9
+	tree-sitter@0.27.2
 	tree_magic_mini@3.2.2
-	tui-term@0.3.4
 	typenum@1.19.0
 	ucd-trie@0.1.7
 	unicase@2.9.0
@@ -421,22 +428,22 @@ CRATES="
 	unicode-general-category@1.1.0
 	unicode-ident@1.0.22
 	unicode-normalization@0.1.25
-	unicode-segmentation@1.12.0
+	unicode-segmentation@1.13.3
 	unicode-truncate@2.0.1
 	unicode-width@0.1.14
-	unicode-width@0.2.2
+	unicode-width@0.2.3
 	unicode-xid@0.2.6
 	urlencoding@2.1.3
 	utf8parse@0.2.2
 	uuid-simd@0.8.0
 	uuid@1.23.3
 	valuable@0.1.1
-	vergen-gitcl@10.0.3
-	vergen-lib@10.0.3
-	vergen@10.0.3
+	vergen-gitcl@10.1.0
+	vergen-lib@10.1.0
+	vergen@10.1.0
 	version_check@0.9.5
 	vsimd@0.8.0
-	vt100@0.16.2
+	vt100@0.18.1
 	vte@0.14.1
 	vte@0.15.0
 	vtparse@0.6.2
@@ -465,31 +472,17 @@ CRATES="
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
-	windows-collections@0.3.2
 	windows-core@0.62.2
-	windows-future@0.3.2
 	windows-implement@0.60.2
 	windows-interface@0.59.3
 	windows-link@0.2.1
-	windows-numerics@0.3.1
 	windows-result@0.4.1
 	windows-strings@0.5.1
-	windows-sys@0.60.2
 	windows-sys@0.61.2
-	windows-targets@0.53.5
-	windows-threading@0.2.1
-	windows@0.62.2
-	windows_aarch64_gnullvm@0.53.1
-	windows_aarch64_msvc@0.53.1
-	windows_i686_gnu@0.53.1
-	windows_i686_gnullvm@0.53.1
-	windows_i686_msvc@0.53.1
-	windows_x86_64_gnu@0.53.1
-	windows_x86_64_gnullvm@0.53.1
-	windows_x86_64_msvc@0.53.1
 	winnow@0.7.15
 	winnow@1.0.0
 	winreg@0.10.1
+	winreg@0.56.0
 	wit-bindgen@0.51.0
 	wl-clipboard-rs@0.9.3
 	wrap-ansi@0.1.0
@@ -500,7 +493,7 @@ CRATES="
 	zmij@1.0.23
 "
 
-RUST_MIN_VER="1.97"
+RUST_MIN_VER="1.99"
 
 inherit cargo
 
@@ -511,9 +504,12 @@ SRC_URI="
 	${CARGO_CRATE_URIS}
 "
 
-LICENSE="MIT"
+LICENSE="|| ( MIT Apache-2.0 )"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 BSD ISC MIT MIT-0 Unicode-3.0 Unlicense ZLIB"
+LICENSE+="
+	Apache-2.0 Boost-1.0 MIT MIT-0 MPL-2.0 Unicode-3.0 Unicode-DFS-2016
+	WTFPL-2 ZLIB
+"
 SLOT="0"
 KEYWORDS="~amd64"
 
