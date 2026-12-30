@@ -1,0 +1,626 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	addr2line@0.27.1
+	adler2@2.0.1
+	aead@0.5.2
+	aes@0.8.4
+	aes-gcm@0.10.3
+	ahash@0.8.15
+	aho-corasick@1.1.5
+	amplify@4.9.0
+	amplify_derive@4.0.1
+	amplify_num@0.5.4
+	amplify_syn@2.0.1
+	android_system_properties@0.1.7
+	anstream@1.0.1
+	anstyle@1.0.15
+	anstyle-parse@1.0.1
+	anstyle-query@1.1.6
+	anstyle-wincon@3.0.12
+	anyhow@1.0.105
+	arc-swap@1.9.5
+	ascii@1.1.0
+	autocfg@1.5.1
+	backtrace@0.3.77
+	base-x@0.2.11
+	base16ct@0.2.0
+	base256emoji@1.0.2
+	base32@0.4.0
+	base45@3.2.0
+	base64@0.21.7
+	base64@0.22.1
+	base64ct@1.8.3
+	bcrypt-pbkdf@0.10.0
+	bit-set@0.8.0
+	bit-set@0.11.1
+	bit-vec@0.8.0
+	bit-vec@0.10.2
+	bitflags@1.3.2
+	bitflags@2.13.2
+	block-buffer@0.10.4
+	block-buffer@0.12.1
+	block-padding@0.3.3
+	bloomy@1.2.0
+	blowfish@0.9.1
+	borrow-or-share@0.2.4
+	borsh@1.8.1
+	borsh-derive@1.8.1
+	bstr@1.14.0
+	bumpalo@3.20.4
+	bytecount@0.6.9
+	byteorder@1.5.1
+	bytes@1.12.2
+	bytesize@2.7.0
+	cbc@0.1.2
+	cc@1.12.0
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	chacha20@0.9.1
+	chacha20@0.10.2
+	chacha20poly1305@0.10.1
+	chrono@0.4.45
+	cipher@0.4.4
+	clap@4.6.10
+	clap_builder@4.6.10
+	clap_complete@4.6.12
+	clap_derive@4.6.9
+	clap_lex@1.1.2
+	colorchoice@1.0.6
+	colored@2.2.0
+	console@0.16.6
+	const-oid@0.9.6
+	const-str@0.4.3
+	convert_case@0.10.0
+	core-foundation-sys@0.8.7
+	core_detect@1.0.0
+	cpufeatures@0.2.17
+	cpufeatures@0.3.1
+	crc32fast@1.5.6
+	crossbeam-channel@0.5.17
+	crossbeam-utils@0.8.23
+	crossterm@0.29.0
+	crossterm_winapi@0.9.1
+	crypto-bigint@0.5.5
+	crypto-common@0.1.7
+	crypto-common@0.2.2
+	ctr@0.9.2
+	curve25519-dalek@4.1.3
+	curve25519-dalek-derive@0.1.1
+	cypheraddr@0.4.1
+	cyphergraphy@0.3.1
+	cyphernet@0.5.4
+	data-encoding@2.11.1
+	data-encoding-macro@0.1.21
+	data-encoding-macro-internal@0.1.19
+	defer-heavy@0.1.1
+	defmt@0.3.101
+	defmt@1.2.0
+	defmt-macros@1.2.0
+	defmt-parser@1.1.0
+	der@0.7.10
+	derive_more@2.1.1
+	derive_more-impl@2.1.1
+	dhat@0.3.3
+	diff@0.1.13
+	digest@0.10.7
+	digest@0.11.3
+	displaydoc@0.2.7
+	document-features@0.2.12
+	dunce@1.0.5
+	dyn-clone@1.0.20
+	ec25519@0.1.0
+	ecdsa@0.16.9
+	ed25519@1.5.3
+	ed25519@2.2.3
+	ed25519-dalek@2.2.0
+	either@1.19.0
+	elliptic-curve@0.13.8
+	email_address@0.2.10
+	emojis@0.6.4
+	encode_unicode@1.0.0
+	env_filter@2.1.0
+	env_logger@0.11.12
+	equivalent@1.0.3
+	erased-serde@0.4.11
+	errno@0.3.15
+	escargot@0.5.15
+	fancy-regex@0.14.0
+	fast-glob@0.3.3
+	faster-hex@0.10.1
+	fastrand@2.5.0
+	ff@0.13.1
+	fiat-crypto@0.2.9
+	find-msvc-tools@0.1.16
+	flate2@1.1.11
+	fluent-uri@0.3.2
+	fnv@1.0.7
+	foldhash@0.2.0
+	form_urlencoded@1.2.3
+	fraction@0.15.4
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-macro@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.3
+	ghash@0.5.1
+	gimli@0.34.0
+	git2@0.22.0
+	gix-actor@0.42.0
+	gix-chunk@0.8.0
+	gix-command@0.10.1
+	gix-commitgraph@0.39.0
+	gix-config-value@0.19.1
+	gix-credentials@0.40.0
+	gix-date@0.16.0
+	gix-diff@0.67.1
+	gix-error@0.3.2
+	gix-features@0.49.1
+	gix-fs@0.22.1
+	gix-hash@0.26.2
+	gix-hashtable@0.16.0
+	gix-lock@24.0.0
+	gix-macros@0.1.6
+	gix-negotiate@0.35.1
+	gix-object@0.64.1
+	gix-odb@0.84.0
+	gix-pack@0.74.2
+	gix-packetline@0.22.2
+	gix-path@0.12.6
+	gix-prompt@0.17.0
+	gix-protocol@0.65.1
+	gix-quote@0.8.0
+	gix-ref@0.67.1
+	gix-refspec@0.45.1
+	gix-revwalk@0.35.0
+	gix-sec@0.14.2
+	gix-shallow@0.13.0
+	gix-tempfile@24.0.0
+	gix-trace@0.1.21
+	gix-transport@0.59.2
+	gix-traverse@0.61.0
+	gix-url@0.38.0
+	gix-utils@0.3.6
+	gix-validate@0.11.4
+	gix-zlib@0.1.0
+	group@0.13.0
+	hash32@0.3.1
+	hashbrown@0.17.2
+	heapless@0.8.0
+	heck@0.5.0
+	hex-literal@1.1.0
+	hmac@0.12.1
+	human-panic@2.0.8
+	humantime@2.4.0
+	hybrid-array@0.4.15
+	iana-time-zone@0.1.65
+	iana-time-zone-haiku@0.1.2
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	idna@1.1.0
+	idna_adapter@1.2.2
+	indexmap@2.14.2
+	indicatif@0.18.6
+	inout@0.1.4
+	inquire@0.9.5
+	is_terminal_polyfill@1.70.2
+	itertools@0.14.0
+	itoa@1.0.19
+	jiff@0.2.46
+	jiff-core@0.1.8
+	jiff-static@0.2.46
+	jiff-tzdb@0.1.10
+	jiff-tzdb-platform@0.1.3
+	jobserver@0.1.35
+	js-sys@0.3.107
+	jsonschema@0.30.0
+	keccak@0.1.6
+	lazy_static@1.5.1
+	lexopt@0.3.2
+	libc@0.2.191
+	libgit2-sys@0.19.0+2.0.0
+	libm@0.2.16
+	libz-sys@1.1.33
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	litrs@1.1.0
+	lock_api@0.4.14
+	log@0.4.35
+	match-lookup@0.1.3
+	matchers@0.2.0
+	memchr@2.8.3
+	memmap2@0.9.12
+	memoffset@0.9.1
+	miniz_oxide@0.9.1
+	mintex@0.1.4
+	mio@1.2.6
+	multibase@0.9.3
+	netlink-packet-core@0.9.0
+	netlink-packet-route@0.34.0
+	netlink-proto@0.14.1
+	netlink-sys@0.9.0
+	nix@0.31.4
+	noise-framework@0.4.1
+	nonempty@0.9.0
+	nonempty@0.12.0
+	normalize-line-endings@0.3.0
+	ntapi@0.4.3
+	nu-ansi-term@0.50.3
+	num@0.4.3
+	num-bigint@0.4.8
+	num-bigint-dig@0.8.6
+	num-cmp@0.1.0
+	num-complex@0.4.6
+	num-integer@0.1.47
+	num-iter@0.1.46
+	num-rational@0.4.2
+	num-traits@0.2.19
+	objc2-core-foundation@0.3.2
+	objc2-io-kit@0.3.2
+	object@0.40.0
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	opaque-debug@0.3.1
+	outref@0.5.2
+	p256@0.13.2
+	p384@0.13.1
+	p521@0.13.3
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	pastey@0.2.3
+	pbkdf2@0.12.2
+	pem-rfc7468@0.7.0
+	percent-encoding@2.3.2
+	phf@0.11.3
+	phf_shared@0.11.3
+	pin-project-lite@0.2.19
+	pkcs1@0.7.5
+	pkcs8@0.10.2
+	pkg-config@0.3.34
+	poly1305@0.8.0
+	polyval@0.6.2
+	portable-atomic@1.15.0
+	portable-atomic-util@0.2.8
+	potential_utf@0.1.6
+	ppv-lite86@0.2.21
+	pretty_assertions@1.4.1
+	primeorder@0.13.6
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	prodash@31.0.1
+	proptest@1.12.0
+	qcheck@1.0.0
+	qcheck-macros@1.0.0
+	quick-error@1.2.3
+	quote@1.0.47
+	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.8.8
+	rand@0.10.5
+	rand_chacha@0.3.1
+	rand_core@0.6.4
+	rand_core@0.10.1
+	rand_xorshift@0.5.0
+	redox_syscall@0.5.18
+	ref-cast@1.0.27
+	ref-cast-impl@1.0.27
+	referencing@0.30.0
+	regex@1.13.2
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	rfc6979@0.4.0
+	rs-release@0.1.12
+	rsa@0.9.10
+	rtnetlink@0.24.0
+	rustc-demangle@0.1.28
+	rustc-hash@1.1.0
+	rustc_version@0.4.1
+	rustix@1.1.6
+	rustversion@1.0.23
+	rusty-fork@0.3.1
+	ryu@1.0.23
+	salsa20@0.10.2
+	same-file@1.0.6
+	schemars@1.2.3
+	schemars_derive@1.2.3
+	scopeguard@1.2.0
+	scrypt@0.11.0
+	sec1@0.7.3
+	secrecy@0.10.3
+	sem_safe@0.2.1
+	semver@1.0.28
+	serde@1.0.228
+	serde-untagged@0.1.9
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_derive_internals@0.30.0
+	serde_fmt@1.1.0
+	serde_json@1.0.157
+	serde_spanned@1.1.3
+	sha1@0.10.7
+	sha1-checked@0.10.0
+	sha2@0.10.9
+	sha2@0.11.3
+	sha3@0.10.9
+	sharded-slab@0.1.7
+	shlex@1.3.0
+	shlex@2.0.1
+	signal-hook@0.3.18
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	signals_receipts@0.2.5
+	signature@1.6.4
+	signature@2.2.0
+	simd-adler32@0.3.10
+	similar@3.2.1
+	siphasher@0.3.11
+	siphasher@1.0.4
+	slab@0.4.12
+	smallvec@1.16.6
+	snapbox@1.2.2
+	snapbox-macros@1.1.0
+	socket2@0.5.10
+	socks5-client@0.4.3
+	spin@0.9.9
+	spki@0.7.3
+	sqlite@0.37.4
+	sqlite3-src@0.7.2
+	sqlite3-sys@0.18.2
+	ssh-agent-lib@0.6.0
+	ssh-cipher@0.2.0
+	ssh-encoding@0.2.0
+	ssh-key@0.6.7
+	stable_deref_trait@1.2.1
+	streaming-iterator@0.1.9
+	strsim@0.11.1
+	structured-logger@1.0.5
+	subtle@2.6.1
+	sval@2.22.0
+	sval_buffer@2.22.0
+	sval_dynamic@2.22.0
+	sval_fmt@2.22.0
+	sval_json@2.22.0
+	sval_nested@2.22.0
+	sval_ref@2.22.0
+	sval_serde@2.22.0
+	syn@1.0.109
+	syn@2.0.119
+	syn@3.0.10
+	sync-ptr@0.1.4
+	synstructure@0.14.0
+	sysinfo@0.38.4
+	systemd-journal-logger@2.2.2
+	tempfile@3.27.0
+	test-log@0.2.21
+	test-log-core@0.2.21
+	test-log-macros@0.2.21
+	thiserror@1.0.69
+	thiserror@2.0.21
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.21
+	thousands@0.2.0
+	thread_local@1.1.10
+	timeago@0.4.2
+	tinystr@0.8.5
+	tinyvec@1.13.3
+	tokio@1.54.2
+	toml@1.2.3+spec-1.1.0
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.25.21+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
+	tracing@0.1.44
+	tracing-core@0.1.36
+	tracing-log@0.2.0
+	tracing-subscriber@0.3.23
+	tree-sitter@0.24.7
+	tree-sitter-bash@0.23.3
+	tree-sitter-c@0.23.4
+	tree-sitter-css@0.23.2
+	tree-sitter-go@0.23.4
+	tree-sitter-highlight@0.24.7
+	tree-sitter-html@0.23.2
+	tree-sitter-json@0.24.8
+	tree-sitter-language@0.1.9
+	tree-sitter-md@0.3.2
+	tree-sitter-python@0.23.6
+	tree-sitter-ruby@0.23.1
+	tree-sitter-rust@0.23.3
+	tree-sitter-toml-ng@0.6.0
+	tree-sitter-typescript@0.23.2
+	typeid@1.0.3
+	typenum@1.20.1
+	uds_windows@1.2.1
+	unarray@0.1.4
+	unicode-display-width@0.3.0
+	unicode-ident@1.0.27
+	unicode-normalization@0.1.26
+	unicode-segmentation@1.13.3
+	unicode-width@0.2.3
+	unit-prefix@0.5.2
+	universal-hash@0.5.1
+	url@2.5.9
+	utf8_iter@1.1.0
+	utf8parse@0.2.2
+	utf_types@1.0.0
+	uuid@1.29.3
+	uuid-simd@0.8.0
+	valuable@0.1.1
+	value-bag@1.14.1
+	value-bag-serde1@1.14.1
+	value-bag-sval2@1.14.1
+	vcpkg@0.2.15
+	version_check@0.9.5
+	vsimd@0.8.0
+	wait-timeout@0.2.1
+	walkdir@2.5.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
+	wasm-bindgen@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-shared@0.2.130
+	web-time@1.1.0
+	winapi@0.3.9
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	windows@0.58.0
+	windows@0.62.2
+	windows-collections@0.3.2
+	windows-core@0.58.0
+	windows-core@0.62.2
+	windows-future@0.3.2
+	windows-implement@0.58.0
+	windows-implement@0.60.2
+	windows-interface@0.58.0
+	windows-interface@0.59.3
+	windows-link@0.2.1
+	windows-link@0.101.0
+	windows-numerics@0.3.1
+	windows-result@0.2.0
+	windows-result@0.4.1
+	windows-strings@0.1.0
+	windows-strings@0.5.1
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-sys@0.101.0
+	windows-targets@0.52.6
+	windows-threading@0.2.1
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winnow@1.0.5
+	winpipe@0.1.1
+	winsplit@0.1.0
+	wit-bindgen@0.57.1
+	writeable@0.6.4
+	yansi@1.0.1
+	yoke@0.8.4
+	yoke-derive@0.8.4
+	zerocopy@0.8.66
+	zerocopy-derive@0.8.66
+	zerofrom@0.1.8
+	zerofrom-derive@0.1.8
+	zeroize@1.9.2
+	zerotrie@0.2.5
+	zerovec@0.11.9
+	zerovec-derive@0.11.7
+	zlib-rs@0.6.9
+	zmij@1.0.23
+"
+
+RUST_MIN_VER="1.90.0"
+
+inherit cargo shell-completion
+
+# Release commit and its commit time, as published in
+# https://files.radicle.dev/releases/${PV}/radicle.json
+GIT_COMMIT="1435ed3eec72417d918ddfd92bd9ab01ee4d4623"
+GIT_COMMIT_EPOCH="1798046828"
+
+DESCRIPTION="Peer-to-peer code collaboration stack built on Git"
+HOMEPAGE="
+	https://radicle.dev/
+	https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5
+"
+SRC_URI="
+	https://files.radicle.dev/releases/${PV}/heartwood-${PV}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+# The source tarball has no top-level directory
+S="${WORKDIR}"
+
+LICENSE="|| ( Apache-2.0 MIT )"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 BSD MIT MIT-0 MPL-2.0 Unicode-3.0 Unlicense
+	ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64"
+IUSE="+man"
+# The test suite is end-to-end: it spawns local nodes, drives the built
+# binaries, and includes tests upstream has reported as flaky.
+RESTRICT="test"
+
+DEPEND="
+	>=dev-libs/libgit2-2.0:=
+	<dev-libs/libgit2-2.1
+	virtual/zlib:=
+"
+RDEPEND="${DEPEND}
+	>=dev-vcs/git-2.47
+	>=net-misc/openssh-9.5
+"
+BDEPEND="
+	virtual/pkgconfig
+	man? ( dev-ruby/asciidoctor )
+"
+
+QA_FLAGS_IGNORED="
+	usr/bin/git-remote-rad
+	usr/bin/rad
+	usr/bin/radicle-node
+"
+
+DOCS=( CHANGELOG.md README.md )
+
+src_compile() {
+	# Link against the system libgit2 instead of the vendored copy
+	export LIBGIT2_NO_VENDOR=1
+	# build.rs otherwise derives these from git metadata, which the
+	# tarball lacks. RADICLE_VERSION also goes into the node's user agent.
+	export RADICLE_VERSION="${PV}"
+	export GIT_HEAD="${GIT_COMMIT}"
+	export SOURCE_DATE_EPOCH="${GIT_COMMIT_EPOCH}"
+
+	cargo_src_compile --bins \
+		--package radicle-cli \
+		--package radicle-node \
+		--package radicle-remote-helper
+
+	mkdir completions || die
+	local shell
+	for shell in bash fish zsh; do
+		"$(cargo_target_dir)"/rad completion "${shell}" \
+			> "completions/rad.${shell}" || die
+	done
+
+	if use man; then
+		asciidoctor --backend manpage --doctype manpage \
+			--destination-dir man ./*.1.adoc || die
+	fi
+}
+
+src_install() {
+	dobin "$(cargo_target_dir)"/{git-remote-rad,rad,radicle-node}
+
+	newbashcomp completions/rad.bash rad
+	dofishcomp completions/rad.fish
+	newzshcomp completions/rad.zsh _rad
+
+	use man && doman man/*.1
+
+	einstalldocs
+}
